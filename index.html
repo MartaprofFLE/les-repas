@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les repas de la journée — Vocabulaire, Dialogues & Classroom</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome per a icones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Ocultar barra de desplaçament a les pestanyes mantenint el desplaçament tàctil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- CAPÇALERA PRINCIPAL (Només la barra de pestanyes queda fixa en fer scroll per evitar solapaments) -->
+    <header class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 pt-5 pb-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest bg-white/20 px-2.5 py-1 rounded-full">Français • FLE</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold mt-1.5 tracking-tight flex items-center gap-2">
+                        <span>🍽️</span> Les repas de la journée
+                    </h1>
+                </div>
+                <div class="flex flex-col sm:items-end gap-2">
+                    <p class="text-xs sm:text-sm text-white/95 sm:text-right">
+                        Clique sur les cartes et les phrases pour écouter la prononciation 🔊
+                    </p>
+                    <div class="inline-flex items-center gap-2 bg-black/20 px-3 py-1.5 rounded-xl border border-white/25 self-start sm:self-end">
+                        <i class="fa-solid fa-headset text-xs text-amber-200"></i>
+                        <select id="voice-selector" onchange="changeSelectedVoice()" title="Choisir une voix française"
+                            class="bg-transparent text-white text-xs font-semibold focus:outline-none max-w-[200px] truncate cursor-pointer">
+                            <option value="" class="text-slate-800">Voix française (Auto)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓ PER PESTANYES STICKY -->
+    <nav class="sticky top-0 z-30 bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 text-white shadow-md border-t border-white/15">
+        <div class="max-w-5xl mx-auto px-2 flex overflow-x-auto no-scrollbar">
+            <button onclick="switchTab('petit-dejeuner')" id="tab-petit-dejeuner" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-3.5 font-bold bg-white/20 text-white border-b-4 border-white transition whitespace-nowrap">
+                <span class="text-lg sm:text-xl">🥐</span>
+                <span>Le petit déjeuner</span>
+            </button>
+            <button onclick="switchTab('dejeuner')" id="tab-dejeuner" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-3.5 text-white/85 hover:text-white hover:bg-white/10 transition whitespace-nowrap">
+                <span class="text-lg sm:text-xl">☀️</span>
+                <span>Le déjeuner</span>
+            </button>
+            <button onclick="switchTab('gouter')" id="tab-gouter" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-3.5 text-white/85 hover:text-white hover:bg-white/10 transition whitespace-nowrap">
+                <span class="text-lg sm:text-xl">🍎</span>
+                <span>Le goûter</span>
+            </button>
+            <button onclick="switchTab('diner')" id="tab-diner" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-3.5 text-white/85 hover:text-white hover:bg-white/10 transition whitespace-nowrap">
+                <span class="text-lg sm:text-xl">🌙</span>
+                <span>Le dîner</span>
+            </button>
+            <button onclick="switchTab('grammaire')" id="tab-grammaire" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-3.5 text-white/85 hover:text-white hover:bg-white/10 transition whitespace-nowrap">
+                <span class="text-lg sm:text-xl">📚</span>
+                <span>Grammaire & Verbes</span>
+            </button>
+            <button onclick="switchTab('activites')" id="tab-activites" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-3.5 text-white/85 hover:text-white hover:bg-white/10 transition whitespace-nowrap">
+                <span class="text-lg sm:text-xl">🎮</span>
+                <span>Jeux & Classroom</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- CONTINGUT PRINCIPAL -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 flex-grow">
+
+        <!-- SECCIÓ 0: LE PETIT DÉJEUNER -->
+        <section id="section-petit-dejeuner" class="meal-section animate-fade-in space-y-6 sm:space-y-8">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+                <div class="border-b border-slate-100 pb-5 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">Le matin • 7h30 - 9h00</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2 flex items-center gap-2">
+                        <span>🥐</span> Le petit déjeuner
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1">Le premier repas de la journée pour avoir de l'énergie.</p>
+                </div>
+
+                <h3 class="text-base sm:text-lg font-bold text-slate-700 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-utensils text-amber-500"></i> Vocabulaire essentiel
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 mb-8" id="vocab-petit-dejeuner"></div>
+
+                <h3 class="text-base sm:text-lg font-bold text-slate-700 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-comment-dots text-amber-500"></i> Expressions utiles
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="expr-petit-dejeuner"></div>
+            </div>
+
+            <!-- Diàleg Petit Déjeuner -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-500 to-orange-400 px-5 sm:px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">💬</span>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg">Dialogue : Au réveil, dans la cuisine</h3>
+                            <p class="text-xs text-white/95">Écoute chaque réplique ou tout le dialogue</p>
+                        </div>
+                    </div>
+                    <button onclick="playFullDialogue('petit-dejeuner')" class="bg-white text-amber-700 hover:bg-amber-50 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-sm">
+                        <i class="fa-solid fa-play"></i> Écouter tout
+                    </button>
+                </div>
+                <div class="p-5 sm:p-6 space-y-3.5" id="dialogue-petit-dejeuner"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ 1: LE DÉJEUNER -->
+        <section id="section-dejeuner" class="meal-section hidden animate-fade-in space-y-6 sm:space-y-8">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+                <div class="border-b border-slate-100 pb-5 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-orange-700 bg-orange-100 px-3 py-1 rounded-full">Le midi • 12h00 - 14h00</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2 flex items-center gap-2">
+                        <span>☀️</span> Le déjeuner
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1">Le repas principal du milieu de la journée.</p>
+                </div>
+
+                <h3 class="text-base sm:text-lg font-bold text-slate-700 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-utensils text-orange-500"></i> Vocabulaire essentiel
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 mb-8" id="vocab-dejeuner"></div>
+
+                <h3 class="text-base sm:text-lg font-bold text-slate-700 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-comment-dots text-orange-500"></i> Expressions utiles
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="expr-dejeuner"></div>
+            </div>
+
+            <!-- Diàleg Déjeuner -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-orange-500 to-rose-500 px-5 sm:px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">💬</span>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg">Dialogue : À l'heure du déjeuner</h3>
+                            <p class="text-xs text-white/95">Écoute chaque réplique ou tout le dialogue</p>
+                        </div>
+                    </div>
+                    <button onclick="playFullDialogue('dejeuner')" class="bg-white text-orange-700 hover:bg-orange-50 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-sm">
+                        <i class="fa-solid fa-play"></i> Écouter tout
+                    </button>
+                </div>
+                <div class="p-5 sm:p-6 space-y-3.5" id="dialogue-dejeuner"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ 2: LE GOÛTER -->
+        <section id="section-gouter" class="meal-section hidden animate-fade-in space-y-6 sm:space-y-8">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+                <div class="border-b border-slate-100 pb-5 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">L'après-midi • 16h30 - 17h30</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2 flex items-center gap-2">
+                        <span>🍎</span> Le goûter
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1">La pause gourmande après l'école.</p>
+                </div>
+
+                <h3 class="text-base sm:text-lg font-bold text-slate-700 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-utensils text-emerald-500"></i> Vocabulaire essentiel
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 mb-8" id="vocab-gouter"></div>
+
+                <h3 class="text-base sm:text-lg font-bold text-slate-700 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-comment-dots text-emerald-500"></i> Expressions utiles
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="expr-gouter"></div>
+            </div>
+
+            <!-- Diàleg Goûter -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-500 to-teal-500 px-5 sm:px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">💬</span>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg">Dialogue : À la sortie de l'école</h3>
+                            <p class="text-xs text-white/95">Écoute chaque réplique ou tout le dialogue</p>
+                        </div>
+                    </div>
+                    <button onclick="playFullDialogue('gouter')" class="bg-white text-emerald-700 hover:bg-emerald-50 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-sm">
+                        <i class="fa-solid fa-play"></i> Écouter tout
+                    </button>
+                </div>
+                <div class="p-5 sm:p-6 space-y-3.5" id="dialogue-gouter"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ 3: LE DÎNER -->
+        <section id="section-diner" class="meal-section hidden animate-fade-in space-y-6 sm:space-y-8">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+                <div class="border-b border-slate-100 pb-5 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">Le soir • 19h30 - 21h00</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2 flex items-center gap-2">
+                        <span>🌙</span> Le dîner
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1">Le dernier repas de la journée avant d'aller dormir.</p>
+                </div>
+
+                <h3 class="text-base sm:text-lg font-bold text-slate-700 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-utensils text-indigo-500"></i> Vocabulaire essentiel
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 mb-8" id="vocab-diner"></div>
+
+                <h3 class="text-base sm:text-lg font-bold text-slate-700 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-comment-dots text-indigo-500"></i> Expressions utiles
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="expr-diner"></div>
+            </div>
+
+            <!-- Diàleg Dîner -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-600 to-purple-600 px-5 sm:px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">💬</span>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg">Dialogue : Préparer le dîner</h3>
+                            <p class="text-xs text-white/95">Écoute chaque réplique ou tout le dialogue</p>
+                        </div>
+                    </div>
+                    <button onclick="playFullDialogue('diner')" class="bg-white text-indigo-700 hover:bg-indigo-50 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-sm">
+                        <i class="fa-solid fa-play"></i> Écouter tout
+                    </button>
+                </div>
+                <div class="p-5 sm:p-6 space-y-3.5" id="dialogue-diner"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ GRAMÀTICA: CONJUGACIÓ I ARTICLES PARTITIUS -->
+        <section id="section-grammaire" class="meal-section hidden animate-fade-in space-y-6 sm:space-y-8">
+            
+            <!-- BLOC 1: ELS VERBS MÉS ÚTILS -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+                <div class="border-b border-slate-100 pb-5 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">Conjugaison • Présent de l'indicatif</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2 flex items-center gap-2">
+                        <span>🗣️</span> Les verbes essentiels pour les repas
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-1">
+                        Clique sur un verbe pour voir sa conjugaison et écoute chaque forme en cliquant dessus 🔊
+                    </p>
+                </div>
+
+                <!-- Selector interactiu de verbs -->
+                <div class="flex flex-wrap gap-2 mb-6" id="verb-selector"></div>
+
+                <!-- Taula de conjugació del verb seleccionat -->
+                <div id="verb-display-card" class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-6"></div>
+            </div>
+
+            <!-- BLOC 2: ARTICLES PARTITIFS VS ARTICLES DÉFINIS -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+                <div class="border-b border-slate-100 pb-5 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-3 py-1 rounded-full">Grammaire • Articles & Quantités</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2 flex items-center gap-2">
+                        <span>🥖</span> Partitifs ou Articles définis ?
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2">
+                        En français, le choix de l'article dépend du <strong>verbe</strong> utilisé :
+                    </p>
+                </div>
+
+                <!-- Quadre comparatiu clau: Consum vs Preferència -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🍽️</span>
+                            <h3 class="font-bold text-base sm:text-lg text-amber-950">1. Quantité indéterminée → PARTITIFS</h3>
+                        </div>
+                        <p class="text-xs text-amber-900 mb-3">
+                            Avec les verbes <strong>manger, boire, prendre, vouloir, acheter, il y a</strong> :
+                        </p>
+                        <div class="bg-white rounded-xl p-3 border border-amber-200 space-y-2.5 text-sm">
+                            <button onclick="speakFrench('Je mange du chocolat et de la confiture.')" class="w-full text-left flex items-center justify-between gap-2 hover:text-amber-700 transition">
+                                <span>• Je mange <strong>du</strong> chocolat. (masc.)</span>
+                                <i class="fa-solid fa-volume-high text-amber-500 shrink-0"></i>
+                            </button>
+                            <button onclick="speakFrench('Je bois de la soupe et de l’eau.')" class="w-full text-left flex items-center justify-between gap-2 hover:text-amber-700 transition">
+                                <span>• Je bois <strong>de la</strong> soupe / <strong>de l'</strong>eau.</span>
+                                <i class="fa-solid fa-volume-high text-amber-500 shrink-0"></i>
+                            </button>
+                            <button onclick="speakFrench('Je prends des céréales le matin.')" class="w-full text-left flex items-center justify-between gap-2 hover:text-amber-700 transition">
+                                <span>• Je prends <strong>des</strong> céréales. (pluriel)</span>
+                                <i class="fa-solid fa-volume-high text-amber-500 shrink-0"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-300 rounded-2xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">❤️</span>
+                            <h3 class="font-bold text-base sm:text-lg text-sky-950">2. Goûts et préférences → DÉFINIS</h3>
+                        </div>
+                        <p class="text-xs text-sky-900 mb-3">
+                            Avec les verbes <strong>aimer, adorer, préférer, détester</strong> (en général) :
+                        </p>
+                        <div class="bg-white rounded-xl p-3 border border-sky-200 space-y-2.5 text-sm">
+                            <button onclick="speakFrench('J’aime le chocolat et la confiture.')" class="w-full text-left flex items-center justify-between gap-2 hover:text-sky-700 transition">
+                                <span>• J'aime <strong>le</strong> chocolat. (masc.)</span>
+                                <i class="fa-solid fa-volume-high text-sky-500 shrink-0"></i>
+                            </button>
+                            <button onclick="speakFrench('Je déteste la soupe, mais j’adore l’omelette.')" class="w-full text-left flex items-center justify-between gap-2 hover:text-sky-700 transition">
+                                <span>• Je déteste <strong>la</strong> soupe / J'adore <strong>l'</strong>omelette.</span>
+                                <i class="fa-solid fa-volume-high text-sky-500 shrink-0"></i>
+                            </button>
+                            <button onclick="speakFrench('Nous préférons les pâtes au riz.')" class="w-full text-left flex items-center justify-between gap-2 hover:text-sky-700 transition">
+                                <span>• Nous préférons <strong>les</strong> pâtes. (pluriel)</span>
+                                <i class="fa-solid fa-volume-high text-sky-500 shrink-0"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Targetes resum de les 4 formes dels partitius -->
+                <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-4">Les 4 formes de l'article partitif :</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">Masculin singulier</span>
+                        <h4 class="text-2xl font-extrabold text-blue-900 mt-2">du</h4>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">🥖 <strong>du</strong> pain • 🧀 <strong>du</strong> fromage • 🥛 <strong>du</strong> lait • 🍗 <strong>du</strong> poulet • 🍚 <strong>du</strong> riz</p>
+                    </div>
+
+                    <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">Féminin singulier</span>
+                        <h4 class="text-2xl font-extrabold text-rose-900 mt-2">de la</h4>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">🍓 <strong>de la</strong> confiture • 🥣 <strong>de la</strong> soupe • 🥗 <strong>de la</strong> salade • 🥩 <strong>de la</strong> viande</p>
+                    </div>
+
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Voyelle / H muet</span>
+                        <h4 class="text-2xl font-extrabold text-amber-900 mt-2">de l'</h4>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">💧 <strong>de l'</strong>eau • 🍳 <strong>de l'</strong>omelette • 🫒 <strong>de l'</strong>huile d'olive</p>
+                    </div>
+
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">Pluriel</span>
+                        <h4 class="text-2xl font-extrabold text-emerald-900 mt-2">des</h4>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">🥣 <strong>des</strong> céréales • 🍞 <strong>des</strong> tartines • 🍝 <strong>des</strong> pâtes • 🍪 <strong>des</strong> biscuits</p>
+                    </div>
+                </div>
+
+                <!-- Regla d'or: La forma negativa -->
+                <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">⚠️ Attention à la forme négative !</span>
+                        <h4 class="text-base sm:text-lg font-bold">Après <em>ne ... pas</em> : <span class="text-amber-300">du, de la, de l', des</span> ➔ <span class="underline decoration-amber-400">de / d'</span></h4>
+                        <p class="text-xs sm:text-sm text-slate-300">
+                            Exemple : <em>Je bois <strong>du</strong> lait</em> ➔ <em>Je ne bois <strong>pas de</strong> lait.</em> | <em>Je ne veux <strong>pas d'</strong>eau.</em>
+                        </p>
+                        <p class="text-xs text-slate-400 italic">
+                            (Mais avec <strong>aimer / détester</strong>, l'article défini ne change pas : « Je n'aime pas <strong>le</strong> poisson ».)
+                        </p>
+                    </div>
+                    <button onclick="speakFrench('Je ne bois pas de lait, et je ne veux pas d’eau. Mais je n’aime pas le poisson.')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shrink-0 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-volume-high"></i> Écouter la règle
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ 4: JEUX & RÉSULTATS CLASSROOM -->
+        <section id="section-activites" class="meal-section hidden animate-fade-in space-y-6 sm:space-y-8">
+            
+            <!-- Capçalera i Identificació de l'alumne -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-3 py-1 rounded-full">Évaluation • 30 fiches interactives</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2 flex items-center gap-2">
+                            <span>🎮</span> Jeux d'entraînement & Classroom
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-3 self-start sm:self-center">
+                        <div class="bg-slate-50 px-4 py-2 rounded-2xl border border-slate-200 text-left sm:text-right">
+                            <span class="text-xs text-slate-500 block">Progression globale</span>
+                            <span id="global-progress-text" class="text-sm sm:text-base font-bold text-amber-600">0 / 3 jeux validés</span>
+                            <span id="autosave-indicator" class="text-[11px] text-emerald-600 font-medium block mt-0.5"><i class="fa-solid fa-cloud-arrow-up"></i> Sauvegarde auto active</span>
+                        </div>
+                        <button onclick="toggleResetConfirm(true)" title="Réinitialiser tous les exercices" class="bg-slate-100 hover:bg-rose-100 hover:text-rose-600 text-slate-600 p-3.5 rounded-2xl transition shrink-0">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Confirmació visual segura per reiniciar (sense confirm() natiu) -->
+                <div id="reset-confirm-banner" class="hidden mb-5 bg-rose-50 border border-rose-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <span class="text-xs sm:text-sm font-semibold text-rose-800">
+                        <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Veux-tu vraiment effacer toutes tes réponses et recommencer à zéro ?
+                    </span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="resetAllActivities()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                            Oui, tout effacer
+                        </button>
+                        <button onclick="toggleResetConfirm(false)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                            Annuler
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dades de l'alumne per al justificant -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-amber-50/70 p-4 rounded-2xl border border-amber-200">
+                    <div>
+                        <label for="student-name" class="block text-xs font-bold uppercase text-amber-900 mb-1">Nom et Prénom de l'élève *</label>
+                        <input type="text" id="student-name" placeholder="Ex: Marc Vila" oninput="handleStudentInfoChange()"
+                            class="w-full px-4 py-2.5 rounded-xl border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm">
+                    </div>
+                    <div>
+                        <label for="student-class" class="block text-xs font-bold uppercase text-amber-900 mb-1">Classe / Groupe</label>
+                        <input type="text" id="student-class" placeholder="Ex: 1r ESO A / CM2" oninput="handleStudentInfoChange()"
+                            class="w-full px-4 py-2.5 rounded-xl border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <!-- JOC 1: JOC DE PARELLES (10 FITXES) -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8" id="card-game-1">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-sm font-bold shrink-0">1</span>
+                        <span>Jeu de paires : Associe les 10 fiches (Image + Audio)</span>
+                    </h3>
+                    <span id="badge-game-1" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500">0 / 10 paires</span>
+                </div>
+                <p class="text-slate-600 text-sm mb-5">
+                    Clique d'abord sur une <strong>carte image/aliment</strong> à gauche (tu entendras le mot), puis clique sur sa <strong>définition correspondante</strong> à droite !
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                    <div class="space-y-2.5" id="matching-left"></div>
+                    <div class="space-y-2.5" id="matching-right"></div>
+                </div>
+
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
+                    <button onclick="initMatchingGame()" class="text-xs font-bold text-slate-500 hover:text-orange-600 flex items-center gap-1.5 transition py-1">
+                        <i class="fa-solid fa-shuffle"></i> Mélanger et recommencer les 10 paires
+                    </button>
+                    <span id="feedback-game-1" class="text-sm font-bold text-emerald-600"></span>
+                </div>
+            </div>
+
+            <!-- JOC 2: OMPLIR FORATS AMB IMATGES I ÀUDIO (10 FITXES) -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8" id="card-game-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-sm font-bold shrink-0">2</span>
+                        <span>Texte à trous : Partitifs ou Définis ? (10 fiches)</span>
+                    </h3>
+                    <span id="badge-game-2" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500">À faire</span>
+                </div>
+                <p class="text-slate-600 text-sm mb-5">
+                    Observe l'image, regarde bien le verbe (<em>manger, boire, aimer, ne...pas</em>) et choisis le bon article. Clique sur 🔊 pour écouter la phrase complète :
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="fill-blanks-items"></div>
+
+                <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                    <button id="btn-verify-game-2" onclick="checkFillBlanks()" class="bg-purple-600 hover:bg-purple-700 disabled:bg-slate-400 disabled:cursor-not-allowed text-white font-bold px-5 py-2.5 rounded-xl transition shadow-sm text-sm">
+                        <i class="fa-solid fa-check mr-1.5"></i> Vérifier les 10 fiches
+                    </button>
+                    <span id="feedback-game-2" class="text-sm font-bold"></span>
+                </div>
+            </div>
+
+            <!-- JOC 3: COMPRENSIÓ ORAL AMB IMATGES (10 FITXES) -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8" id="card-game-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm font-bold shrink-0">3</span>
+                        <span>Écoute et associe l'image (10 fiches audio)</span>
+                    </h3>
+                    <span id="badge-game-3" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500">À faire</span>
+                </div>
+                <p class="text-slate-600 text-sm mb-5">
+                    Clique sur <strong>Écouter</strong> dans chaque fiche et sélectionne la bonne situation ou traduction :
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="audio-cards-items"></div>
+
+                <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                    <button id="btn-verify-game-3" onclick="checkAudioCards()" class="bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 disabled:cursor-not-allowed text-white font-bold px-5 py-2.5 rounded-xl transition shadow-sm text-sm">
+                        <i class="fa-solid fa-check mr-1.5"></i> Vérifier les 10 fiches audio
+                    </button>
+                    <span id="feedback-game-3" class="text-sm font-bold"></span>
+                </div>
+            </div>
+
+            <!-- JUSTIFICANT FINAL PER A GOOGLE CLASSROOM (ÚNIC, SENSE DUPLICATS) -->
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-3xl shadow-xl p-5 sm:p-8 border border-slate-700" id="classroom-report-box">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700 pb-5 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950 border border-emerald-700 px-3 py-1 rounded-full">
+                            <i class="fa-brands fa-google mr-1"></i> Prêt pour Google Classroom
+                        </span>
+                        <h3 class="text-2xl font-bold mt-2">Feuille de résultats</h3>
+                        <p class="text-slate-400 text-sm">Copie ce résumé ou télécharge le justificatif pour le rendre sur Classroom.</p>
+                    </div>
+                    <div class="bg-slate-800 border border-slate-600 px-5 py-3 rounded-2xl text-center self-start sm:self-center">
+                        <span class="text-xs text-slate-400 uppercase block">Note globale</span>
+                        <span id="final-grade" class="text-3xl font-bold text-emerald-400">0.0 / 10</span>
+                    </div>
+                </div>
+
+                <!-- Targeta visual del certificat -->
+                <div id="certificate-preview" class="bg-white text-slate-800 rounded-2xl p-4 sm:p-6 mb-6 font-mono text-xs sm:text-sm space-y-2 border-l-8 border-emerald-500 shadow-inner">
+                    <div class="flex flex-wrap justify-between items-center gap-1 border-b border-slate-200 pb-2">
+                        <strong class="text-sm sm:text-base font-sans text-slate-900">📋 RAPPORT D'ACTIVITÉS — LES REPAS DE LA JOURNÉE</strong>
+                        <span id="report-date" class="text-slate-500 text-xs"></span>
+                    </div>
+                    <p><strong>Élève :</strong> <span id="report-student-name" class="text-indigo-600 font-bold">Non renseigné</span> | <strong>Groupe :</strong> <span id="report-student-class">-</span></p>
+                    <div class="space-y-1.5 py-2 border-y border-slate-100 my-2">
+                        <p id="rep-game-1">⬜ Jeu 1 (Paires Vocabulaire — 10 fiches) : Non validé</p>
+                        <p id="rep-game-2">⬜ Jeu 2 (Texte à trous & Partitifs — 10 fiches) : Non validé</p>
+                        <p id="rep-game-3">⬜ Jeu 3 (Compréhension orale — 10 fiches) : Non validé</p>
+                    </div>
+                    <div class="flex flex-wrap justify-between items-center gap-2 pt-1">
+                        <span id="report-status" class="font-bold text-amber-600">⚠️ Statut : Jeux incomplets</span>
+                        <span id="report-total-score" class="font-bold text-sm sm:text-base text-slate-900">SCORE FINAL : 0 / 30 pts (0.0/10)</span>
+                    </div>
+                </div>
+
+                <!-- Botons d'acció per a Classroom -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="copyClassroomReport()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-5 py-3 rounded-xl transition flex items-center gap-2 shadow-md text-sm">
+                        <i class="fa-solid fa-copy"></i> Copier le résultat pour Classroom
+                    </button>
+                    <button onclick="downloadReportFile()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-3 rounded-xl transition flex items-center gap-2 shadow-md text-sm">
+                        <i class="fa-solid fa-download"></i> Télécharger le justificatif (.txt)
+                    </button>
+                    <span id="copy-toast" class="hidden text-xs sm:text-sm font-semibold text-emerald-300 bg-emerald-950/80 border border-emerald-700 px-3 py-2 rounded-xl">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Copié ! Colle-le dans ton devoir Classroom.
+                    </span>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PEU DE PÀGINA -->
+    <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-400">
+        Ressource pédagogique interactive • Français Langue Étrangère (FLE) — Les repas de la journée
+    </footer>
+
+    <!-- SCRIPTS DE LÒGICA I INTERACTIVITAT -->
+    <script>
+        // Dades completes dels quatre àpats (Vocabulari, Expressions i Diàlegs)
+        const mealsData = {
+            'petit-dejeuner': {
+                color: 'amber',
+                vocab: [
+                    { emoji: '🥐', fr: 'Le croissant', cat: 'El croissant' },
+                    { emoji: '🍞', fr: 'Les tartines', cat: 'Les torrades' },
+                    { emoji: '🧈', fr: 'Le beurre', cat: 'La mantega' },
+                    { emoji: '🍓', fr: 'La confiture', cat: 'La melmelada' },
+                    { emoji: '🥣', fr: 'Les céréales', cat: 'Els cereals' },
+                    { emoji: '🥛', fr: 'Le lait chaud', cat: 'La llet calenta' },
+                    { emoji: '🍫', fr: 'Le chocolat chaud', cat: 'La xocolata desfeta' },
+                    { emoji: '🍊', fr: "Le jus d'orange", cat: 'El suc de taronja' }
+                ],
+                expressions: [
+                    { fr: "Bonjour ! Tu as bien dormi ?", cat: "Bon dia! Has dormit bé?" },
+                    { fr: "Qu'est-ce que tu veux pour le petit déjeuner ?", cat: "Què vols per esmorzar?" },
+                    { fr: "Je prends un bol de céréales le matin.", cat: "Prenc un bol de cereals al matí." },
+                    { fr: "Passe-moi la confiture, s'il te plaît.", cat: "Passa'm la melmelada, si us plau." }
+                ],
+                dialogue: [
+                    { speaker: 'Adulte', avatar: '👩', fr: "Bonjour ! Tu as bien dormi ? C'est l'heure du petit déjeuner.", cat: "Bon dia! Has dormit bé? És l'hora d'esmorzar." },
+                    { speaker: 'Enfant', avatar: '🧒', fr: "Bonjour ! Oui, j'ai bien dormi. Qu'est-ce qu'il y a à manger ?", cat: "Bon dia! Sí, he dormit bé. Què hi ha per menjar?" },
+                    { speaker: 'Adulte', avatar: '👩', fr: "Il y a des tartines avec du beurre et de la confiture, ou des céréales.", cat: "Hi ha torrades amb mantega i melmelada, o cereals." },
+                    { speaker: 'Enfant', avatar: '🧒', fr: "Je veux des céréales avec du lait chaud et un jus d'orange, s'il te plaît.", cat: "Vull cereals amb llet calenta i un suc de taronja, si us plau." },
+                    { speaker: 'Adulte', avatar: '👩', fr: "Voilà ton bol ! Bon appétit !", cat: "Aquí tens el teu bol! Bon profit!" }
+                ]
+            },
+            'dejeuner': {
+                color: 'orange',
+                vocab: [
+                    { emoji: '🍝', fr: 'Les pâtes', cat: 'La pasta / Els macarrons' },
+                    { emoji: '🍗', fr: 'Le poulet', cat: 'El pollastre' },
+                    { emoji: '🍚', fr: 'Le riz', cat: "L'arròs" },
+                    { emoji: '🥗', fr: 'La salade', cat: "L'amanida" },
+                    { emoji: '🐟', fr: 'Le poisson', cat: 'El peix' },
+                    { emoji: '💧', fr: "L'eau", cat: "L'aigua" },
+                    { emoji: '🍨', fr: 'Le yaourt', cat: 'El iogurt' },
+                    { emoji: '🍴', fr: 'La fourchette et le couteau', cat: 'La forquilla i el ganivet' }
+                ],
+                expressions: [
+                    { fr: "J'ai très faim !", cat: "Tinc molta gana!" },
+                    { fr: "Attention, c'est chaud !", cat: "Compte, que crema / és calent!" },
+                    { fr: "Qu'est-ce que tu veux comme dessert ?", cat: "Què vols de postres?" },
+                    { fr: "C'est délicieux, merci !", cat: "És boníssim, gràcies!" }
+                ],
+                dialogue: [
+                    { speaker: 'Adulte', avatar: '👨', fr: "Il est midi, c'est l'heure du déjeuner. Tu as faim ?", cat: "És migdia, és l'hora de dinar. Tens gana?" },
+                    { speaker: 'Enfant', avatar: '🧒', fr: "Oui, j'ai très faim ! Qu'est-ce qu'on mange aujourd'hui ?", cat: "Sí, tinc molta gana! Què mengem avui?" },
+                    { speaker: 'Adulte', avatar: '👨', fr: "Aujourd'hui, nous avons des pâtes et du poulet. Tu veux de l'eau ?", cat: "Avui tenim pasta i pollastre. Vols aigua?" },
+                    { speaker: 'Enfant', avatar: '🧒', fr: "Oui, s'il te plaît.", cat: "Sí, si us plau." },
+                    { speaker: 'Adulte', avatar: '👨', fr: "Attention, les pâtes sont chaudes. Souffle un peu.", cat: "Compte, la pasta és calenta. Bufa una mica." },
+                    { speaker: 'Enfant', avatar: '🧒', fr: "D'accord. Miam, c'est très bon !", cat: "D'acord. Nyam, és molt bo!" },
+                    { speaker: 'Adulte', avatar: '👨', fr: "Qu'est-ce que tu veux comme dessert ? Un fruit ou un yaourt ?", cat: "Què vols de postres? Una peça de fruita o un iogurt?" },
+                    { speaker: 'Enfant', avatar: '🧒', fr: "Je veux un yaourt, merci.", cat: "Vull un iogurt, gràcies." }
+                ]
+            },
+            'gouter': {
+                color: 'emerald',
+                vocab: [
+                    { emoji: '🥪', fr: 'Le sandwich au fromage', cat: "L'entrepà de formatge" },
+                    { emoji: '🍪', fr: 'Les biscuits', cat: 'Les galetes' },
+                    { emoji: '🍌', fr: 'La banane', cat: 'El plàtan' },
+                    { emoji: '🍎', fr: 'La pomme', cat: 'La poma' },
+                    { emoji: '🧃', fr: 'Le jus de fruit', cat: 'El suc de fruita' },
+                    { emoji: '🎒', fr: 'Le sac à dos', cat: 'La motxilla' },
+                    { emoji: '🍼', fr: 'La gourde', cat: "L'ampolla d'aigua" },
+                    { emoji: '🍫', fr: 'Le pain au chocolat', cat: 'La napolitana de xocolata' }
+                ],
+                expressions: [
+                    { fr: "C'est l'heure du goûter après l'école !", cat: "És l'hora de berenar després de l'escola!" },
+                    { fr: "J'ai très soif, je veux de l'eau.", cat: "Tinc molta set, vull aigua." },
+                    { fr: "Qu'est-ce qu'il y a dans le sac à dos ?", cat: "Què hi ha dins la motxilla?" },
+                    { fr: "Je n'ai plus faim, merci.", cat: "Ja no tinc més gana / estic tip, gràcies." }
+                ],
+                dialogue: [
+                    { speaker: 'Adulte', avatar: '👩', fr: "Salut ! Comment s'est passée ta journée ? Tu as faim pour le goûter ?", cat: "Hola! Com ha anat el dia? Tens gana per berenar?" },
+                    { speaker: 'Enfant', avatar: '🧒', fr: "Un peu. Qu'est-ce que tu as dans le sac à dos ?", cat: "Una mica. Què portes a la motxilla?" },
+                    { speaker: 'Adulte', avatar: '👩', fr: "J'ai apporté un sandwich au fromage et une banane. Tu préfères quoi ?", cat: "He portat un entrepà de formatge i un plàtan. Què prefereixes?" },
+                    { speaker: 'Enfant', avatar: '🧒', fr: "Le sandwich au fromage ! Et j'ai très soif.", cat: "L'entrepà de formatge! I tinc molta set." },
+                    { speaker: 'Adulte', avatar: '👩', fr: "Tiens, voilà ta gourde d'eau.", cat: "Té, aquí tens la teva ampolla d'aigua." },
+                    { speaker: 'Enfant', avatar: '🧒', fr: "Merci. Je n'ai plus faim, j'ai fini !", cat: "Gràcies. Ja estic tip, he acabat!" }
+                ]
+            },
+            'diner': {
+                color: 'indigo',
+                vocab: [
+                    { emoji: '🥣', fr: 'La soupe', cat: 'La sopa / La crema' },
+                    { emoji: '🍳', fr: "L'omelette", cat: 'La truita' },
+                    { emoji: '🥦', fr: 'Les légumes', cat: 'Les verdures' },
+                    { emoji: '🧀', fr: 'Le fromage frais', cat: 'El formatge fresc' },
+                    { emoji: '🥖', fr: 'Le pain', cat: 'El pa' },
+                    { emoji: '🥄', fr: 'La cuillère', cat: 'La cullera' },
+                    { emoji: '🍽️', fr: "L'assiette", cat: 'El plat' },
+                    { emoji: '😴', fr: 'Aller au lit', cat: 'Anar al llit' }
+                ],
+                expressions: [
+                    { fr: "Tu m'aides à mettre la table ?", cat: "M'ajudes a parar la taula?" },
+                    { fr: "Je n'aime pas beaucoup la soupe.", cat: "No m'agrada gaire la sopa." },
+                    { fr: "J'ai fini mon assiette !", cat: "He acabat el meu plat!" },
+                    { fr: "Maintenant, on se brosse les dents et au lit.", cat: "Ara ens rentem les dents i cap al llit." }
+                ],
+                dialogue: [
+                    { speaker: 'Adulte', avatar: '👨', fr: "Il fait nuit, on va préparer le dîner. Tu m'aides à mettre la table ?", cat: "Ja s'ha fet fosc, prepararem el sopar. M'ajudes a parar la taula?" },
+                    { speaker: 'Enfant', avatar: '🧒', fr: "Oui ! Je mets les serviettes et les verres.", cat: "Sí! Poso els tovallons i els gots." },
+                    { speaker: 'Adulte', avatar: '👨', fr: "Merci beaucoup. Ce soir, nous mangeons de la soupe et une omelette.", cat: "Moltes gràcies. Aquest vespre mengem sopa i una truita." },
+                    { speaker: 'Enfant', avatar: '🧒', fr: "Je n'aime pas beaucoup la soupe...", cat: "No m'agrada gaire la sopa..." },
+                    { speaker: 'Adulte', avatar: '👨', fr: "Mange un peu de soupe, c'est très bon. Après, tu as l'omelette.", cat: "Menja una mica de sopa, és molt bona. Després tens la truita." },
+                    { speaker: 'Enfant', avatar: '🧒', fr: "D'accord, j'ai tout fini !", cat: "D'acord, ho he acabat tot!" },
+                    { speaker: 'Adulte', avatar: '👨', fr: "Très bien ! Maintenant, on se brosse les dents et au lit.", cat: "Molt bé! Ara ens rentem les dents i cap al llit." }
+                ]
+            }
+        };
+
+        // DADES DE GRAMÀTICA: VERBS MÉS ÚTILS (CONJUGACIÓ)
+        const verbsData = {
+            manger: {
+                infinitive: "Manger (Menjar)",
+                badge: "Verbe en -ER (1er groupe)",
+                note: "⚠️ Attention à « nous mangeons » : on ajoute un 'e' après le 'g' pour garder le son [ʒ].",
+                forms: [
+                    { pron: "Je", verb: "mange", ex: "Je mange du pain." },
+                    { pron: "Tu", verb: "manges", ex: "Tu manges une pomme." },
+                    { pron: "Il / Elle / On", verb: "mange", ex: "Elle mange de la salade." },
+                    { pron: "Nous", verb: "mangeons", ex: "Nous mangeons des pâtes." },
+                    { pron: "Vous", verb: "mangez", ex: "Vous mangez du poulet." },
+                    { pron: "Ils / Elles", verb: "mangent", ex: "Ils mangent de la soupe." }
+                ]
+            },
+            boire: {
+                infinitive: "Boire (Beure)",
+                badge: "Verbe irrégulier (3e groupe)",
+                note: "Utilisé avec les partitifs pour les boissons (du lait, de l'eau, du jus).",
+                forms: [
+                    { pron: "Je", verb: "bois", ex: "Je bois du lait chaud." },
+                    { pron: "Tu", verb: "bois", ex: "Tu bois de l'eau." },
+                    { pron: "Il / Elle / On", verb: "boit", ex: "Il boit un jus d'orange." },
+                    { pron: "Nous", verb: "buvons", ex: "Nous buvons du chocolat chaud." },
+                    { pron: "Vous", verb: "buvez", ex: "Vous buvez de l'eau fraîche." },
+                    { pron: "Ils / Elles", verb: "boivent", ex: "Elles boivent du jus de fruit." }
+                ]
+            },
+            prendre: {
+                infinitive: "Prendre (Prendre / Esmorzar)",
+                badge: "Verbe irrégulier (3e groupe)",
+                note: "Très utilisé pour dire ce qu'on mange ou boit à un repas (Je prends un café / des céréales).",
+                forms: [
+                    { pron: "Je", verb: "prends", ex: "Je prends le petit déjeuner." },
+                    { pron: "Tu", verb: "prends", ex: "Tu prends des tartines." },
+                    { pron: "Il / Elle / On", verb: "prend", ex: "On prend le goûter à 16h30." },
+                    { pron: "Nous", verb: "prenons", ex: "Nous prenons un yaourt." },
+                    { pron: "Vous", verb: "prenez", ex: "Vous prenez du fromage ?" },
+                    { pron: "Ils / Elles", verb: "prennent", ex: "Ils prennent des biscuits." }
+                ]
+            },
+            vouloir: {
+                infinitive: "Vouloir (Voler)",
+                badge: "Verbe irrégulier (3e groupe)",
+                note: "Pour demander poliment à table, on utilise souvent « Je voudrais... » (M'agradaria / Voldria).",
+                forms: [
+                    { pron: "Je", verb: "veux", ex: "Je veux de l'eau, s'il te plaît." },
+                    { pron: "Tu", verb: "veux", ex: "Tu veux un dessert ?" },
+                    { pron: "Il / Elle / On", verb: "veut", ex: "Il veut une banane." },
+                    { pron: "Nous", verb: "voulons", ex: "Nous voulons du riz." },
+                    { pron: "Vous", verb: "voulez", ex: "Vous voulez du pain ?" },
+                    { pron: "Ils / Elles", verb: "veulent", ex: "Ils veulent une omelette." }
+                ]
+            },
+            aimer: {
+                infinitive: "Aimer / Préférer / Détester",
+                badge: "Verbes de goût (+ le, la, l', les)",
+                note: "⚠️ Rappel : Avec aimer, adorer, préférer et détester, on utilise TOUJOURS les articles définis (le, la, l', les).",
+                forms: [
+                    { pron: "J'", verb: "aime", ex: "J'aime le chocolat chaud." },
+                    { pron: "Tu", verb: "aimes", ex: "Tu aimes la confiture ?" },
+                    { pron: "Il / Elle / On", verb: "préfère", ex: "Elle préfère les fruits." },
+                    { pron: "Nous", verb: "adorons", ex: "Nous adorons les pâtes." },
+                    { pron: "Vous", verb: "détestez", ex: "Vous détestez le poisson." },
+                    { pron: "Ils / Elles", verb: "n'aiment pas", ex: "Ils n'aiment pas la soupe." }
+                ]
+            }
+        };
+
+        // JOC 1: 10 FITXES DE PARELLES (SENSE REPETICIONS)
+        const matchingPairsData = [
+            { id: "p1", leftEmoji: "🥐", leftText: "Le croissant", rightText: "Viennoiserie française du petit déjeuner" },
+            { id: "p2", leftEmoji: "🥣", leftText: "Les céréales", rightText: "On les mange dans un bol avec du lait" },
+            { id: "p3", leftEmoji: "🍝", leftText: "Les pâtes", rightText: "Plat chaud très populaire pour le déjeuner" },
+            { id: "p4", leftEmoji: "🥗", leftText: "La salade", rightText: "Plat frais avec des légumes verts" },
+            { id: "p5", leftEmoji: "🥪", leftText: "Le sandwich", rightText: "On le met dans le sac à dos pour le goûter" },
+            { id: "p6", leftEmoji: "🍼", leftText: "La gourde", rightText: "Bouteille réutilisable pour boire de l'eau" },
+            { id: "p7", leftEmoji: "🍳", leftText: "L'omelette", rightText: "Plat léger préparé avec des œufs pour le dîner" },
+            { id: "p8", leftEmoji: "🥄", leftText: "La cuillère", rightText: "Couvert indispensable pour manger la soupe" },
+            { id: "p9", leftEmoji: "🍨", leftText: "Le yaourt", rightText: "Dessert lacté après le déjeuner" },
+            { id: "p10", leftEmoji: "🍓", leftText: "La confiture", rightText: "On la met sur les tartines avec du beurre" }
+        ];
+
+        // JOC 2: 10 FITXES D'OMPLIR FORATS AMB IMATGE I ÀUDIO (PARTITIFS VS DÉFINIS VS NÉGATION)
+        const fillBlanksData = [
+            { id: "fb1", emoji: "🥖", before: "Au petit déjeuner, je mange", after: "pain frais.", options: ["du", "de la", "le", "de"], answer: "du", fullAudio: "Au petit déjeuner, je mange du pain frais." },
+            { id: "fb2", emoji: "🍫", before: "Miam ! J'adore", after: "chocolat chaud !", options: ["du", "le", "de", "des"], answer: "le", fullAudio: "Miam ! J'adore le chocolat chaud !" },
+            { id: "fb3", emoji: "🥣", before: "Ce soir, nous mangeons", after: "soupe aux légumes.", options: ["du", "de la", "la", "des"], answer: "de la", fullAudio: "Ce soir, nous mangeons de la soupe aux légumes." },
+            { id: "fb4", emoji: "💧", before: "J'ai très soif, je bois", after: "eau fraîche.", options: ["de la", "de l'", "l'", "d'"], answer: "de l'", fullAudio: "J'ai très soif, je bois de l'eau fraîche." },
+            { id: "fb5", emoji: "🍪", before: "À 16h30, les enfants prennent", after: "biscuits.", options: ["du", "les", "des", "de"], answer: "des", fullAudio: "À seize heures trente, les enfants prennent des biscuits." },
+            { id: "fb6", emoji: "🐟", before: "Beurk ! Mon frère déteste", after: "poisson.", options: ["du", "le", "de", "des"], answer: "le", fullAudio: "Beurk ! Mon frère déteste le poisson." },
+            { id: "fb7", emoji: "🥛", before: "Je ne bois pas", after: "lait le matin.", options: ["du", "le", "de", "des"], answer: "de", fullAudio: "Je ne bois pas de lait le matin." },
+            { id: "fb8", emoji: "🍝", before: "À midi, nous préférons", after: "pâtes au riz.", options: ["des", "les", "de", "de la"], answer: "les", fullAudio: "À midi, nous préférons les pâtes au riz." },
+            { id: "fb9", emoji: "🍗", before: "Dans mon assiette, il y a", after: "poulet.", options: ["du", "le", "de la", "des"], answer: "du", fullAudio: "Dans mon assiette, il y a du poulet." },
+            { id: "fb10", emoji: "🍊", before: "Il n'y a plus", after: "jus d'orange dans le frigo.", options: ["du", "de", "d'", "le"], answer: "de", fullAudio: "Il n'y a plus de jus d'orange dans le frigo." }
+        ];
+
+        // JOC 3: 10 FITXES DE COMPRENSIÓ ORAL AMB IMATGES I ÀUDIO (SENSE REPETICIONS)
+        const audioCardsData = [
+            { id: "ac1", audio: "Tu m'aides à mettre la table ?", options: [
+                { emoji: "🍽️", text: "Parar la taula" },
+                { emoji: "😴", text: "Anar al llit" },
+                { emoji: "🎒", text: "Preparar la motxilla" }
+            ], answer: 0 },
+            { id: "ac2", audio: "Attention, les pâtes sont chaudes, souffle un peu.", options: [
+                { emoji: "🧊", text: "El menjar és fred" },
+                { emoji: "💨", text: "El menjar crema, bufa una mica" },
+                { emoji: "🧂", text: "Falta sal al plat" }
+            ], answer: 1 },
+            { id: "ac3", audio: "J'ai très faim, qu'est-ce qu'on mange ?", options: [
+                { emoji: "🤤", text: "Tinc molta gana" },
+                { emoji: "🥤", text: "Tinc molta set" },
+                { emoji: "🤢", text: "Estic tip" }
+            ], answer: 0 },
+            { id: "ac4", audio: "Je prends des tartines avec du beurre et de la confiture.", options: [
+                { emoji: "🥣", text: "Cereals amb llet" },
+                { emoji: "🍞", text: "Torrades amb mantega i melmelada" },
+                { emoji: "🍳", text: "Truita a la francesa" }
+            ], answer: 1 },
+            { id: "ac5", audio: "C'est l'heure du goûter après l'école !", options: [
+                { emoji: "🌅", text: "Esmorzar al matí" },
+                { emoji: "🌙", text: "Sopar a la nit" },
+                { emoji: "🍎", text: "Berenar a la tarda" }
+            ], answer: 2 },
+            { id: "ac6", audio: "Qu'est-ce que tu veux comme dessert ?", options: [
+                { emoji: "🍨", text: "Què vols de postres?" },
+                { emoji: "🥗", text: "Què vols de primer plat?" },
+                { emoji: "💧", text: "Què vols per beure?" }
+            ], answer: 0 },
+            { id: "ac7", audio: "Maintenant, on se brosse les dents et au lit.", options: [
+                { emoji: "🧼", text: "Rentar-se les mans" },
+                { emoji: "🪥", text: "Rentar-se les dents i a dormir" },
+                { emoji: "👟", text: "Posar-se les sabates" }
+            ], answer: 1 },
+            { id: "ac8", audio: "Je n'ai plus faim, j'ai fini mon assiette !", options: [
+                { emoji: "🍽️", text: "Ja he acabat el plat, estic tip" },
+                { emoji: "➕", text: "Vull repetir" },
+                { emoji: "🍴", text: "No tinc forquilla" }
+            ], answer: 0 },
+            { id: "ac9", audio: "Qu'est-ce qu'il y a dans ton sac à dos ?", options: [
+                { emoji: "🧊", text: "Dins la nevera" },
+                { emoji: "🎒", text: "Dins la motxilla" },
+                { emoji: "🥣", text: "Dins el bol" }
+            ], answer: 1 },
+            { id: "ac10", audio: "Bonjour ! Tu as bien dormi ?", options: [
+                { emoji: "☀️", text: "Bon dia! Has dormit bé?" },
+                { emoji: "🌙", text: "Bona nit! Fins demà" },
+                { emoji: "👋", text: "Adéu, bona tarda" }
+            ], answer: 0 }
+        ];
+
+        // Estat de puntuació global per a Classroom (30 punts totals: 10 + 10 + 10)
+        const classroomScores = {
+            game1: { done: false, score: 0, max: 10 },
+            game2: { done: false, score: 0, max: 10 },
+            game3: { done: false, score: 0, max: 10 }
+        };
+
+        const STORAGE_KEY = 'repas_journee_session_v1';
+        let activeTabId = 'petit-dejeuner';
+        let selectedLeftId = null;
+        let matchedIds = new Set();
+        let frenchVoices = [];
+        let preferredVoiceURI = '';
+
+        // Carregar i prioritzar les veus franceses més naturals
+        function loadFrenchVoices() {
+            if (!('speechSynthesis' in window)) return;
+            const allVoices = window.speechSynthesis.getVoices();
+            frenchVoices = allVoices.filter(v => v.lang.toLowerCase().startsWith('fr'));
+
+            const priorityKeywords = ['natural', 'neural', 'google', 'denise', 'henri', 'amélie', 'amelie', 'audrey', 'thomas', 'aurelie', 'aurélie', 'online'];
+            frenchVoices.sort((a, b) => {
+                const aName = a.name.toLowerCase();
+                const bName = b.name.toLowerCase();
+                const aScore = priorityKeywords.findIndex(kw => aName.includes(kw));
+                const bScore = priorityKeywords.findIndex(kw => bName.includes(kw));
+                const rankA = aScore === -1 ? 99 : aScore;
+                const rankB = bScore === -1 ? 99 : bScore;
+                if (rankA !== rankB) return rankA - rankB;
+                if (a.lang === 'fr-FR' && b.lang !== 'fr-FR') return -1;
+                if (b.lang === 'fr-FR' && a.lang !== 'fr-FR') return 1;
+                return aName.localeCompare(bName);
+            });
+
+            const selector = document.getElementById('voice-selector');
+            if (selector && frenchVoices.length > 0) {
+                selector.innerHTML = frenchVoices.map((v, idx) => {
+                    const cleanLabel = v.name.replace(/Microsoft |Google |Apple /g, '').replace(/Online \(Natural\) - /g, '✨ ');
+                    return `<option value="${v.voiceURI}" class="text-slate-800">${idx === 0 ? '⭐ ' : ''}${cleanLabel}</option>`;
+                }).join('');
+
+                if (preferredVoiceURI && frenchVoices.some(v => v.voiceURI === preferredVoiceURI)) {
+                    selector.value = preferredVoiceURI;
+                } else {
+                    preferredVoiceURI = frenchVoices[0].voiceURI;
+                    selector.value = preferredVoiceURI;
+                }
+            }
+        }
+
+        function changeSelectedVoice() {
+            const selector = document.getElementById('voice-selector');
+            if (selector) {
+                preferredVoiceURI = selector.value;
+                saveSessionState();
+                speakFrench("Bonjour ! C'est ma voix en français.");
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = loadFrenchVoices;
+        }
+
+        // Síntesi de veu en francès amb selecció de veu natural i entonació adaptada
+        function speakFrench(text, callback, role = 'default') {
+            if (!('speechSynthesis' in window)) {
+                if (callback) callback();
+                return;
+            }
+            window.speechSynthesis.cancel();
+            if (frenchVoices.length === 0) loadFrenchVoices();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'fr-FR';
+
+            const chosenVoice = frenchVoices.find(v => v.voiceURI === preferredVoiceURI) || frenchVoices[0];
+            if (chosenVoice) {
+                utterance.voice = chosenVoice;
+            }
+
+            if (role === 'Enfant') {
+                utterance.pitch = 1.12;
+                utterance.rate = 0.96;
+            } else if (role === 'Adulte') {
+                utterance.pitch = 0.98;
+                utterance.rate = 0.94;
+            } else {
+                utterance.pitch = 1.02;
+                utterance.rate = 0.95;
+            }
+
+            if (callback) {
+                utterance.onend = callback;
+                utterance.onerror = callback;
+            }
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Canvi de pestanya
+        function switchTab(tabId, skipSave = false) {
+            activeTabId = tabId;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            document.querySelectorAll('.meal-section').forEach(sec => sec.classList.add('hidden'));
+            const targetSec = document.getElementById(`section-${tabId}`);
+            if (targetSec) targetSec.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex items-center gap-2 px-4 sm:px-5 py-3.5 text-white/85 hover:text-white hover:bg-white/10 transition whitespace-nowrap";
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn flex items-center gap-2 px-4 sm:px-5 py-3.5 font-bold bg-white/20 text-white border-b-4 border-white transition whitespace-nowrap";
+            }
+            if (!skipSave) saveSessionState();
+        }
+
+        // Renderitzar secció d'un àpat
+        function renderMealSection(mealKey) {
+            const data = mealsData[mealKey];
+            const colorMap = {
+                amber: 'hover:border-amber-400 hover:bg-amber-50/70 text-amber-600',
+                orange: 'hover:border-orange-400 hover:bg-orange-50/70 text-orange-600',
+                emerald: 'hover:border-emerald-400 hover:bg-emerald-50/70 text-emerald-600',
+                indigo: 'hover:border-indigo-400 hover:bg-indigo-50/70 text-indigo-600'
+            };
+            const hoverStyle = colorMap[data.color];
+
+            document.getElementById(`vocab-${mealKey}`).innerHTML = data.vocab.map(item => `
+                <button onclick="speakFrench('${item.fr.replace(/'/g, "\\'")}')" 
+                    class="group bg-slate-50 border-2 border-slate-200 ${hoverStyle} rounded-2xl p-4 text-center transition transform active:scale-95 flex flex-col items-center justify-between shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition-transform">${item.emoji}</span>
+                    <span class="font-bold text-slate-800 text-sm sm:text-base">${item.fr}</span>
+                    <span class="text-xs text-slate-500 mt-1">${item.cat}</span>
+                    <span class="mt-2 text-xs opacity-60 group-hover:opacity-100 flex items-center gap-1">
+                        <i class="fa-solid fa-volume-high"></i> Écouter
+                    </span>
+                </button>
+            `).join('');
+
+            document.getElementById(`expr-${mealKey}`).innerHTML = data.expressions.map(exp => `
+                <button onclick="speakFrench('${exp.fr.replace(/'/g, "\\'")}')"
+                    class="bg-slate-50 border border-slate-200 ${hoverStyle} rounded-2xl p-4 text-left transition flex items-center justify-between gap-3 group">
+                    <div>
+                        <p class="font-bold text-slate-800 text-sm sm:text-base">« ${exp.fr} »</p>
+                        <p class="text-xs text-slate-500 mt-0.5">${exp.cat}</p>
+                    </div>
+                    <span class="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center shrink-0 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </span>
+                </button>
+            `).join('');
+
+            document.getElementById(`dialogue-${mealKey}`).innerHTML = data.dialogue.map((line, idx) => {
+                const isAdult = line.speaker === 'Adulte';
+                return `
+                    <div id="dlg-${mealKey}-${idx}" onclick="speakFrench('${line.fr.replace(/'/g, "\\'")}', null, '${line.speaker}')"
+                        class="cursor-pointer p-4 rounded-2xl border transition flex items-start gap-3.5 ${isAdult ? 'bg-slate-50 border-slate-200 hover:border-slate-300' : 'bg-amber-50/50 border-amber-200/80 hover:border-amber-300 ml-0 sm:ml-8'}">
+                        <span class="text-2xl sm:text-3xl bg-white w-11 h-11 rounded-full flex items-center justify-center shadow-sm border border-slate-100 shrink-0">
+                            ${line.avatar}
+                        </span>
+                        <div class="flex-grow">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider ${isAdult ? 'text-slate-500' : 'text-amber-700'}">${line.speaker}</span>
+                                <span class="text-xs text-slate-400 hover:text-slate-600"><i class="fa-solid fa-volume-high"></i></span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm sm:text-base mt-1">${line.fr}</p>
+                            <p class="text-xs text-slate-500 mt-1 italic">${line.cat}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function playFullDialogue(mealKey) {
+            const lines = mealsData[mealKey].dialogue;
+            let index = 0;
+
+            function playNext() {
+                document.querySelectorAll(`[id^="dlg-${mealKey}-"]`).forEach(el => el.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50'));
+                if (index >= lines.length) return;
+
+                const currentEl = document.getElementById(`dlg-${mealKey}-${index}`);
+                if (currentEl) {
+                    currentEl.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50');
+                }
+                const line = lines[index];
+                index++;
+                speakFrench(line.fr, () => {
+                    setTimeout(playNext, 350);
+                }, line.speaker);
+            }
+            playNext();
+        }
+
+        // LÒGICA DE GRAMÀTICA: RENDERITZAR VERBS
+        function renderVerbGrammar(selectedKey = 'manger') {
+            const selectorEl = document.getElementById('verb-selector');
+            selectorEl.innerHTML = Object.keys(verbsData).map(key => {
+                const isSelected = key === selectedKey;
+                return `
+                    <button onclick="renderVerbGrammar('${key}')" 
+                        class="px-4 py-2 rounded-xl text-sm font-bold transition ${isSelected ? 'bg-indigo-600 text-white shadow-md' : 'bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700'}">
+                        ${verbsData[key].infinitive.split(' ')[0]}
+                    </button>
+                `;
+            }).join('');
+
+            const v = verbsData[selectedKey];
+            document.getElementById('verb-display-card').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-indigo-950">${v.infinitive}</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">${v.note}</p>
+                    </div>
+                    <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">${v.badge}</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    ${v.forms.map(f => `
+                        <button onclick="speakFrench('${f.ex.replace(/'/g, "\\'")}')" 
+                            class="bg-white border border-slate-200 hover:border-indigo-400 rounded-xl p-3.5 text-left transition flex items-center justify-between gap-2 group shadow-sm">
+                            <div>
+                                <div class="text-sm font-bold text-slate-800">
+                                    <span class="text-slate-500 font-medium">${f.pron}</span> 
+                                    <span class="text-indigo-600">${f.verb}</span>
+                                </div>
+                                <div class="text-xs text-slate-500 mt-1 italic">« ${f.ex} »</div>
+                            </div>
+                            <span class="w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // JOC 1: LÒGICA DEL JOC DE PARELLES (10 FITXES)
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function initMatchingGame(skipSave = false) {
+            selectedLeftId = null;
+            matchedIds.clear();
+            classroomScores.game1.done = false;
+            classroomScores.game1.score = 0;
+            document.getElementById('badge-game-1').textContent = "0 / 10 paires";
+            document.getElementById('badge-game-1').className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500";
+            document.getElementById('feedback-game-1').textContent = "";
+            updateReportPreview();
+
+            const leftShuffled = shuffleArray(matchingPairsData);
+            const rightShuffled = shuffleArray(matchingPairsData);
+
+            document.getElementById('matching-left').innerHTML = leftShuffled.map(item => `
+                <button id="m-left-${item.id}" onclick="selectLeftCard('${item.id}', '${item.leftText.replace(/'/g, "\\'")}')"
+                    class="w-full p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-orange-400 text-left transition flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl bg-white w-10 h-10 rounded-xl flex items-center justify-center shadow-sm shrink-0">${item.leftEmoji}</span>
+                        <span class="font-bold text-slate-800 text-sm">${item.leftText}</span>
+                    </div>
+                    <i class="fa-solid fa-volume-high text-slate-400 text-xs shrink-0"></i>
+                </button>
+            `).join('');
+
+            document.getElementById('matching-right').innerHTML = rightShuffled.map(item => `
+                <button id="m-right-${item.id}" onclick="selectRightCard('${item.id}')"
+                    class="w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-orange-400 text-left transition flex items-center justify-between gap-2 text-xs sm:text-sm font-medium text-slate-700 min-h-[58px]">
+                    <span>${item.rightText}</span>
+                    <span class="status-icon text-slate-300 shrink-0"><i class="fa-regular fa-circle"></i></span>
+                </button>
+            `).join('');
+
+            if (!skipSave) saveSessionState();
+        }
+
+        function selectLeftCard(id, text) {
+            if (matchedIds.has(id)) return;
+            speakFrench(text);
+
+            document.querySelectorAll('[id^="m-left-"]').forEach(btn => {
+                const btnId = btn.id.replace('m-left-', '');
+                if (!matchedIds.has(btnId)) {
+                    btn.className = "w-full p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-orange-400 text-left transition flex items-center justify-between gap-3";
+                }
+            });
+
+            selectedLeftId = id;
+            const activeBtn = document.getElementById(`m-left-${id}`);
+            activeBtn.className = "w-full p-3 rounded-2xl border-2 border-orange-500 bg-orange-100 text-left transition flex items-center justify-between gap-3 ring-2 ring-orange-300";
+        }
+
+        function selectRightCard(rightId) {
+            if (!selectedLeftId || matchedIds.has(rightId)) return;
+
+            const leftBtn = document.getElementById(`m-left-${selectedLeftId}`);
+            const rightBtn = document.getElementById(`m-right-${rightId}`);
+
+            if (selectedLeftId === rightId) {
+                matchedIds.add(rightId);
+                leftBtn.className = "w-full p-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left flex items-center justify-between gap-3 opacity-85 cursor-default";
+                rightBtn.className = "w-full p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-emerald-800 min-h-[58px] cursor-default";
+                rightBtn.querySelector('.status-icon').innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+                selectedLeftId = null;
+
+                const count = matchedIds.size;
+                classroomScores.game1.score = count;
+                const badge = document.getElementById('badge-game-1');
+                badge.textContent = `${count} / 10 paires`;
+
+                if (count === 10) {
+                    classroomScores.game1.done = true;
+                    badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700";
+                    document.getElementById('feedback-game-1').textContent = "Bravo ! Toutes les 10 paires sont trouvées ! 🎉";
+                    speakFrench("Bravo ! Toutes les paires sont trouvées !");
+                }
+                updateReportPreview();
+                saveSessionState();
+            } else {
+                rightBtn.classList.add('border-rose-500', 'bg-rose-50');
+                setTimeout(() => {
+                    rightBtn.classList.remove('border-rose-500', 'bg-rose-50');
+                }, 600);
+            }
+        }
+
+        // JOC 2: OMPLIR FORATS AMB IMATGES I ÀUDIO (10 FITXES)
+        function renderFillBlanks() {
+            document.getElementById('fill-blanks-items').innerHTML = fillBlanksData.map((q, idx) => `
+                <div id="box-${q.id}" class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-2xl bg-white w-10 h-10 rounded-xl flex items-center justify-center shadow-sm shrink-0">${q.emoji}</span>
+                            <span class="text-xs font-bold text-slate-400 uppercase">Fiche ${idx + 1}</span>
+                        </div>
+                        <button onclick="speakFrench('${q.fullAudio.replace(/'/g, "\\'")}')" title="Écouter la phrase complète"
+                            class="w-8 h-8 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-700 flex items-center justify-center transition shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="text-sm text-slate-800 flex flex-wrap items-center gap-1.5 leading-relaxed">
+                        <span>${q.before}</span>
+                        <select id="${q.id}" onchange="saveSessionState()" class="px-2.5 py-1 rounded-xl border-2 border-purple-300 bg-white font-bold text-purple-800 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option value="">...</option>
+                            ${q.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                        </select>
+                        <span>${q.after}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkFillBlanks(isRestoring = false) {
+            if (!isRestoring && classroomScores.game2.done) return;
+            let correct = 0;
+            fillBlanksData.forEach(q => {
+                const sel = document.getElementById(q.id);
+                const box = document.getElementById(`box-${q.id}`);
+                sel.disabled = true;
+                sel.classList.add('opacity-80', 'cursor-not-allowed');
+                if (sel.value === q.answer) {
+                    correct++;
+                    box.className = "p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col justify-between gap-3";
+                } else {
+                    box.className = "p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 flex flex-col justify-between gap-3";
+                }
+            });
+            const verifyBtn = document.getElementById('btn-verify-game-2');
+            verifyBtn.disabled = true;
+            verifyBtn.innerHTML = '<i class="fa-solid fa-lock mr-1.5"></i> Réponses verrouillées';
+
+            classroomScores.game2.done = true;
+            classroomScores.game2.score = correct;
+            document.getElementById('feedback-game-2').textContent = `Score : ${correct} / 10`;
+            document.getElementById('feedback-game-2').className = correct >= 7 ? "text-sm font-bold text-emerald-600" : "text-sm font-bold text-amber-600";
+            const badge = document.getElementById('badge-game-2');
+            badge.textContent = `Validé : ${correct}/10`;
+            badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700";
+            updateReportPreview();
+            if (!isRestoring) saveSessionState();
+        }
+
+        // JOC 3: COMPRENSIÓ ORAL AMB IMATGES (10 FITXES)
+        function renderAudioCards() {
+            document.getElementById('audio-cards-items').innerHTML = audioCardsData.map((q, idx) => `
+                <div id="box-${q.id}" class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-400 uppercase">Audio ${idx + 1} / 10</span>
+                        <button onclick="speakFrench('${q.audio.replace(/'/g, "\\'")}')" 
+                            class="bg-emerald-500 hover:bg-emerald-600 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> Écouter
+                        </button>
+                    </div>
+                    <div class="space-y-1.5">
+                        ${q.options.map((opt, optIdx) => `
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-emerald-50 text-xs sm:text-sm transition">
+                                <input type="radio" name="${q.id}" value="${optIdx}" onchange="saveSessionState()" class="text-emerald-600 focus:ring-emerald-500">
+                                <span class="text-lg shrink-0">${opt.emoji}</span>
+                                <span class="font-medium text-slate-700">${opt.text}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkAudioCards(isRestoring = false) {
+            if (!isRestoring && classroomScores.game3.done) return;
+            let correct = 0;
+            audioCardsData.forEach(q => {
+                const radios = document.querySelectorAll(`input[name="${q.id}"]`);
+                radios.forEach(r => {
+                    r.disabled = true;
+                    r.parentElement.classList.add('opacity-85', 'cursor-not-allowed');
+                });
+                const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+                const box = document.getElementById(`box-${q.id}`);
+                if (checked && parseInt(checked.value) === q.answer) {
+                    correct++;
+                    box.className = "p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 space-y-3";
+                } else {
+                    box.className = "p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 space-y-3";
+                }
+            });
+            const verifyBtn = document.getElementById('btn-verify-game-3');
+            verifyBtn.disabled = true;
+            verifyBtn.innerHTML = '<i class="fa-solid fa-lock mr-1.5"></i> Réponses verrouillées';
+
+            classroomScores.game3.done = true;
+            classroomScores.game3.score = correct;
+            document.getElementById('feedback-game-3').textContent = `Score : ${correct} / 10`;
+            document.getElementById('feedback-game-3').className = correct >= 7 ? "text-sm font-bold text-emerald-600" : "text-sm font-bold text-amber-600";
+            const badge = document.getElementById('badge-game-3');
+            badge.textContent = `Validé : ${correct}/10`;
+            badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700";
+            updateReportPreview();
+            if (!isRestoring) saveSessionState();
+        }
+
+        // GESTIÓ DEL DESAMENT AUTOMÀTIC (LOCALSTORAGE) I REINICI
+        function toggleResetConfirm(show) {
+            const banner = document.getElementById('reset-confirm-banner');
+            if (banner) {
+                banner.classList.toggle('hidden', !show);
+            }
+        }
+
+        function handleStudentInfoChange() {
+            updateReportPreview();
+            saveSessionState();
+        }
+
+        function saveSessionState() {
+            try {
+                const game2Answers = {};
+                fillBlanksData.forEach(q => {
+                    const sel = document.getElementById(q.id);
+                    if (sel && sel.value) game2Answers[q.id] = sel.value;
+                });
+
+                const game3Answers = {};
+                audioCardsData.forEach(q => {
+                    const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+                    if (checked) game3Answers[q.id] = checked.value;
+                });
+
+                const state = {
+                    activeTab: activeTabId,
+                    preferredVoiceURI: preferredVoiceURI,
+                    studentName: document.getElementById('student-name').value,
+                    studentClass: document.getElementById('student-class').value,
+                    matchedIds: Array.from(matchedIds),
+                    game2Answers,
+                    game3Answers,
+                    scores: classroomScores
+                };
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+                const indicator = document.getElementById('autosave-indicator');
+                if (indicator) {
+                    indicator.innerHTML = '<i class="fa-solid fa-check"></i> Progrès enregistré';
+                    setTimeout(() => {
+                        indicator.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Sauvegarde auto active';
+                    }, 1500);
+                }
+            } catch (e) {
+                console.warn('Impossible de sauvegarder la session:', e);
+            }
+        }
+
+        function resetAllActivities() {
+            toggleResetConfirm(false);
+            localStorage.removeItem(STORAGE_KEY);
+            initMatchingGame(true);
+            renderFillBlanks();
+            renderAudioCards();
+            classroomScores.game2 = { done: false, score: 0, max: 10 };
+            classroomScores.game3 = { done: false, score: 0, max: 10 };
+            
+            const btn2 = document.getElementById('btn-verify-game-2');
+            btn2.disabled = false;
+            btn2.innerHTML = '<i class="fa-solid fa-check mr-1.5"></i> Vérifier les 10 fiches';
+
+            const btn3 = document.getElementById('btn-verify-game-3');
+            btn3.disabled = false;
+            btn3.innerHTML = '<i class="fa-solid fa-check mr-1.5"></i> Vérifier les 10 fiches audio';
+
+            document.getElementById('badge-game-2').textContent = "À faire";
+            document.getElementById('badge-game-2').className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500";
+            document.getElementById('feedback-game-2').textContent = "";
+            document.getElementById('badge-game-3').textContent = "À faire";
+            document.getElementById('badge-game-3').className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500";
+            document.getElementById('feedback-game-3').textContent = "";
+            updateReportPreview();
+            saveSessionState();
+        }
+
+        // Restaurar sessió desada si existeix
+        function restoreSessionState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const state = JSON.parse(raw);
+
+                if (state.preferredVoiceURI) {
+                    preferredVoiceURI = state.preferredVoiceURI;
+                    const vSel = document.getElementById('voice-selector');
+                    if (vSel && frenchVoices.some(v => v.voiceURI === preferredVoiceURI)) {
+                        vSel.value = preferredVoiceURI;
+                    }
+                }
+
+                if (state.studentName) document.getElementById('student-name').value = state.studentName;
+                if (state.studentClass) document.getElementById('student-class').value = state.studentClass;
+
+                // Restaurar parelles del Joc 1
+                if (Array.isArray(state.matchedIds) && state.matchedIds.length > 0) {
+                    state.matchedIds.forEach(id => {
+                        matchedIds.add(id);
+                        const leftBtn = document.getElementById(`m-left-${id}`);
+                        const rightBtn = document.getElementById(`m-right-${id}`);
+                        if (leftBtn && rightBtn) {
+                            leftBtn.className = "w-full p-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left flex items-center justify-between gap-3 opacity-85 cursor-default";
+                            rightBtn.className = "w-full p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-emerald-800 min-h-[58px] cursor-default";
+                            rightBtn.querySelector('.status-icon').innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+                        }
+                    });
+                    const count = matchedIds.size;
+                    classroomScores.game1.score = count;
+                    const badge = document.getElementById('badge-game-1');
+                    badge.textContent = `${count} / 10 paires`;
+                    if (count === 10) {
+                        classroomScores.game1.done = true;
+                        badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700";
+                        document.getElementById('feedback-game-1').textContent = "Bravo ! Toutes les 10 paires sont trouvées ! 🎉";
+                    }
+                }
+
+                // Restaurar seleccions del Joc 2
+                if (state.game2Answers) {
+                    Object.keys(state.game2Answers).forEach(qId => {
+                        const sel = document.getElementById(qId);
+                        if (sel) sel.value = state.game2Answers[qId];
+                    });
+                }
+                if (state.scores?.game2?.done) {
+                    checkFillBlanks(true);
+                }
+
+                // Restaurar seleccions del Joc 3
+                if (state.game3Answers) {
+                    Object.keys(state.game3Answers).forEach(qId => {
+                        const val = state.game3Answers[qId];
+                        const radio = document.querySelector(`input[name="${qId}"][value="${val}"]`);
+                        if (radio) radio.checked = true;
+                    });
+                }
+                if (state.scores?.game3?.done) {
+                    checkAudioCards(true);
+                }
+
+                if (state.activeTab) {
+                    switchTab(state.activeTab, true);
+                }
+
+                updateReportPreview();
+            } catch (e) {
+                console.warn('Error restaurant sessió prèvia:', e);
+            }
+        }
+
+        // Actualitzar el justificant de Google Classroom (30 punts totals)
+        function updateReportPreview() {
+            const name = document.getElementById('student-name').value.trim() || "Non renseigné";
+            const group = document.getElementById('student-class').value.trim() || "-";
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('fr-FR') + " " + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+
+            document.getElementById('report-date').textContent = dateStr;
+            document.getElementById('report-student-name').textContent = name;
+            document.getElementById('report-student-class').textContent = group;
+
+            let completedCount = 0;
+            let totalEarned = 0;
+            const totalPossible = 30;
+
+            const labels = {
+                game1: "Jeu 1 (Paires Vocabulaire — 10 fiches)",
+                game2: "Jeu 2 (Texte à trous & Partitifs — 10 fiches)",
+                game3: "Jeu 3 (Compréhension orale — 10 fiches)"
+            };
+
+            ['game1', 'game2', 'game3'].forEach((key, index) => {
+                const item = classroomScores[key];
+                const el = document.getElementById(`rep-game-${index + 1}`);
+                totalEarned += item.score;
+                if (item.done) {
+                    completedCount++;
+                    el.textContent = `✅ ${labels[key]} : ${item.score} / ${item.max} pts`;
+                    el.className = "text-emerald-700 font-semibold";
+                } else {
+                    el.textContent = `⬜ ${labels[key]} : ${item.score > 0 ? item.score + '/10 (En cours)' : 'Non validé'}`;
+                    el.className = "text-slate-500";
+                }
+            });
+
+            const grade10 = ((totalEarned / totalPossible) * 10).toFixed(1);
+            document.getElementById('global-progress-text').textContent = `${completedCount} / 3 jeux validés`;
+            document.getElementById('final-grade').textContent = `${grade10} / 10`;
+            document.getElementById('report-total-score').textContent = `SCORE FINAL : ${totalEarned} / ${totalPossible} pts (${grade10}/10)`;
+
+            const statusEl = document.getElementById('report-status');
+            if (completedCount === 3) {
+                statusEl.textContent = "✅ Statut : TOUS LES JEUX SONT VALIDÉS";
+                statusEl.className = "font-bold text-emerald-600";
+            } else {
+                statusEl.textContent = `⚠️ Statut : ${completedCount}/3 jeux terminés`;
+                statusEl.className = "font-bold text-amber-600";
+            }
+        }
+
+        function getReportPlainText() {
+            const name = document.getElementById('student-name').value.trim() || "Non renseigné";
+            const group = document.getElementById('student-class').value.trim() || "-";
+            const date = document.getElementById('report-date').textContent;
+            const g1 = document.getElementById('rep-game-1').textContent;
+            const g2 = document.getElementById('rep-game-2').textContent;
+            const g3 = document.getElementById('rep-game-3').textContent;
+            const status = document.getElementById('report-status').textContent;
+            const total = document.getElementById('report-total-score').textContent;
+
+            return `📋 RAPPORT D'ACTIVITÉS — LES REPAS DE LA JOURNÉE\n` +
+                   `Date : ${date}\n` +
+                   `Élève : ${name} | Groupe : ${group}\n` +
+                   `--------------------------------------------------\n` +
+                   `${g1}\n${g2}\n${g3}\n` +
+                   `--------------------------------------------------\n` +
+                   `${status}\n${total}`;
+        }
+
+        function copyClassroomReport() {
+            const text = getReportPlainText();
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        function downloadReportFile() {
+            const text = getReportPlainText();
+            const name = (document.getElementById('student-name').value.trim() || "eleve").replace(/\s+/g, '_');
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Resultats_Repas_${name}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Inicialització en carregar la pàgina
+        window.onload = function() {
+            loadFrenchVoices();
+            renderMealSection('petit-dejeuner');
+            renderMealSection('dejeuner');
+            renderMealSection('gouter');
+            renderMealSection('diner');
+            renderVerbGrammar('manger');
+            initMatchingGame(true);
+            renderFillBlanks();
+            renderAudioCards();
+            restoreSessionState();
+            updateReportPreview();
+        };
+    </script>
+</body>
+</html>
